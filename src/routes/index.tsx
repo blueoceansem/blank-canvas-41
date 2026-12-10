@@ -1,23 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Apresentacao } from "@/components/Apresentacao";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// A página inicial é o manual de marca inteiro (src/apresentacao/README.md).
+// Sem og:image aqui: a hospedagem do Lovable injeta a prévia do projeto.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Bullai · Manual de Marca" },
+      {
+        name: "description",
+        content: "Manual de marca da Bullai: símbolo, logotipo, cores, tipografia e aplicações.",
+      },
+      { property: "og:title", content: "Bullai · Manual de Marca" },
+      {
+        property: "og:description",
+        content: "Símbolo, logotipo, cores, tipografia e aplicações da marca Bullai.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <Apresentacao />;
 }

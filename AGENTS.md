@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Manual de marca (src/apresentacao)
+
+A página inicial é o manual de marca da Bullai, em JavaScript puro (GSAP, Lenis, Three.js).
+Leia `src/apresentacao/README.md` antes de mexer. Não converta para componentes React, não tire
+`./src/apresentacao/**` do `sideEffects` do `package.json` e não volte o preflight do Tailwind
+em `src/styles.css`: as três coisas quebram a página publicada.

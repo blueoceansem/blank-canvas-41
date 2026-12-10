@@ -5,7 +5,14 @@
  *   build resolves @import from the filesystem. Load those with a <link> in the head() of
  *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
-@import "tailwindcss" source(none);
+/*
+ * Sem o preflight do Tailwind (a base que zera margens, entrelinha e cores):
+ * a página é o manual de marca, que tem a própria base em src/apresentacao/styles.css.
+ * Com o preflight, o fundo do manifesto ficava branco e o texto ganhava entrelinha maior.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../src";
 @import "tw-animate-css";
 
@@ -144,13 +151,4 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
-@layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
-}
+/* A base do manual (fundo, cor do texto, bordas) fica em src/apresentacao/styles.css. */
